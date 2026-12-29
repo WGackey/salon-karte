@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell)$|^mcp__.*[Gg]it[Hh]ub.*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 60,
+            "statusMessage": "GitHub に書いてよい中身か確かめ中",
+            "command": "for p in python3 py python; do if \"$p\" -c \"\" >/dev/null 2>&1; then exec \"$p\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/kakikomi_stopper.py\" hook; fi; done; echo \"書き込みストッパー: Python が無いので調べていない\" >&2; exit 1"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# 書き込みストッパー（git push の直前）。使い始めは1回だけ: git config core.hooksPath .githooks
+here=$(git rev-parse --show-toplevel)
+for p in python3 py python; do
+  if "$p" -c "" >/dev/null 2>&1; then
+    exec "$p" "$here/.claude/hooks/kakikomi_stopper.py" pre-push
+  fi
+done
+echo "⚠ 書き込みストッパー：Python が無いので調べていない" >&2
+exit 0
