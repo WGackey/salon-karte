@@ -1,0 +1,2 @@
+# Windows でも改行を変えない（変わると git の入口が動かないことがある）
+pre-push text eol=lf
